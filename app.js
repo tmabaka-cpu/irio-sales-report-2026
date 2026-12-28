@@ -123,7 +123,7 @@ window.startReport = function (D) {
       i = Math.max(0, Math.min(labs.length - 1, i));
       cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.setAttribute('visibility', 'visible');
       const rows = series.map((s) => ({ s, v: s.values[i] })).sort((a, b) => b.v - a.v);
-      tip.innerHTML = `<b>${labs[i]} 2026</b>` + rows.map((o) =>
+      tip.innerHTML = `<b>${labs[i]} ${D.year}</b>` + rows.map((o) =>
         `<div><span><i class="sw" style="background:${o.s.color}"></i>${esc(o.s.name)}</span><span>${full(o.v)}</span></div>`).join('');
       tip.hidden = false;
       const tw = tip.offsetWidth, th = tip.offsetHeight;
@@ -277,11 +277,13 @@ window.startReport = function (D) {
     fill($('#f-person'), idx(D.people), 'All sales people', -1);
     fill($('#f-parent'), idx(D.parents), 'All parent categories', -1);
     fillSubs();
+    document.title = `Irio Solutions · ${D.year} Sales Report`;
+    $('#report-title').textContent = `${D.year} Sales Report`;
     $('#subline').textContent = 'Sales by item, category, location and sales person, by month and by quarter. Use the filters to combine them any way you like.';
-    $('#meta').innerHTML = `1 January to 31 December 2026<br>Figures from Zoho Books as at ${D.asAt}`;
+    $('#meta').innerHTML = `1 January to 31 December ${D.year}<br>Figures from Zoho Books as at ${D.asAt}`;
     $('#foot').innerHTML = `Source: Zoho Books “Sales by Item” report for Irio Solutions (Pty) Ltd, taken on ${D.asAt}. ` +
-      'Sales are invoiced amounts less credit notes, in Pula, excluding VAT. December is a part month. ' +
-      'Location is the branch on the invoice. Items with no category in Zoho (P7.7M, mostly contract and service codes) are left out, so the total is lower than Zoho’s. Invoices with no sales person are shown as “No sales person”.';
+      'Sales are invoiced amounts less credit notes, in Pula, excluding VAT. If the year is still running, the latest month is a part month. ' +
+      'Location is the branch on the invoice. Items with no category in Zoho (mostly contract and service codes) are left out, so the total is lower than Zoho’s. Invoices with no sales person are shown as “No sales person”.';
 
     const on = (id, key) => $(id).addEventListener('change', (e) => {
       S[key] = +e.target.value; S.page = 0; S.expanded.clear();
@@ -350,7 +352,7 @@ window.startReport = function (D) {
     }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob(['\ufeff' + out.join('\r\n')], { type: 'text/csv' }));
-    a.download = `irio-2026-${isAmt() ? 'sales' : 'quantity'}-by-${S.tab}${S.by2 ? '-and-' + S.by2 : ''}-${S.period}.csv`;
+    a.download = `irio-${D.year}-${isAmt() ? 'sales' : 'quantity'}-by-${S.tab}${S.by2 ? '-and-' + S.by2 : ''}-${S.period}.csv`;
     a.click(); URL.revokeObjectURL(a.href);
   }
 

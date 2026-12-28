@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Irio Solutions · 2026 Sales Report</title>
+<title>Irio Solutions · Sales Reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -13,21 +13,32 @@
 <div class="lock" id="lock">
   <form class="lock__box" id="lockform">
     <div class="eyebrow">Irio Solutions (Pty) Ltd</div>
-    <h1>2026 Sales Report</h1>
-    <p>This report is private. Enter the password to open it.</p>
+    <h1>Sales Reports</h1>
+    <p>These reports are private. Enter the password to open them.</p>
     <label>Password<input id="pw" type="password" autocomplete="current-password" autofocus required></label>
-    <button class="btn btn--go" type="submit">Open report</button>
+    <button class="btn btn--go" type="submit">Open</button>
     <p class="lock__err" id="lockerr" role="alert"></p>
   </form>
 </div>
+<section class="landing" id="landing">
+  <div class="landing__in">
+    <div class="eyebrow">Irio Solutions (Pty) Ltd</div>
+    <h1>Sales Reports</h1>
+    <p class="sub">Choose a year to open its report: sales by item, category, location and sales person, by month and by quarter.</p>
+    <div class="years" id="years"></div>
+  </div>
+</section>
 <header class="top">
   <div class="wrap top__in">
     <div>
       <div class="eyebrow">Irio Solutions (Pty) Ltd</div>
-      <h1>2026 Sales Report</h1>
+      <h1 id="report-title">Sales Report</h1>
       <p class="sub" id="subline"></p>
     </div>
-    <div class="top__meta" id="meta"></div>
+    <div class="top__right">
+      <nav class="yearnav" id="yearnav" aria-label="Year"></nav>
+      <div class="top__meta" id="meta"></div>
+    </div>
   </div>
 </header>
 
@@ -84,7 +95,7 @@
   <footer class="foot" id="foot"></footer>
 </main>
 <div class="tip" id="tip" hidden></div>
-<script src="data.enc.js"></script>
+<script src="years.js"></script>
 <script src="app.js"></script>
 <script src="unlock.js"></script>
 </body>

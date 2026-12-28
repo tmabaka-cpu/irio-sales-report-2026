@@ -82,7 +82,8 @@ td.tot{font-weight:600}
 .foot{color:var(--text2);font-size:12.5px;line-height:1.6;padding:4px 4px 0}
 .empty{padding:36px;text-align:center;color:var(--text2)}
 
-body.locked>header,body.locked>.filters,body.locked>main{display:none}
+body:not(.report)>header,body:not(.report)>.filters,body:not(.report)>main{display:none}
+body:not(.landing) .landing{display:none}
 .lock{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:20px}
 body:not(.locked) .lock{display:none}
 .lock__box{background:var(--surface);border-radius:16px;padding:32px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px}
@@ -91,3 +92,21 @@ body:not(.locked) .lock{display:none}
 .btn--go{background:var(--brand);border-color:var(--brand);color:#fff;padding:11px 12px;font-size:14px}
 .btn--go:hover{background:var(--brand2)}
 .lock__err{color:var(--neg)!important;min-height:1.4em;font-size:13px}
+
+.landing{min-height:100vh;background:var(--navy);color:#fff;padding:64px 20px}
+.landing__in{max-width:980px;margin:0 auto}
+.landing h1{font-size:40px;margin-top:6px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
+.year{display:block;text-decoration:none;background:var(--surface);color:var(--text);border-radius:16px;padding:22px 24px;border:2px solid transparent;transition:transform .12s,border-color .12s}
+a.year:hover,a.year:focus-visible{border-color:var(--brand2);transform:translateY(-2px);outline:0}
+.year__y{font-family:"Space Grotesk",Inter,sans-serif;font-size:34px;font-weight:700}
+.year__v{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;font-weight:600;margin-top:10px}
+.year__s{color:var(--text2);font-size:13px;margin-top:4px;line-height:1.5}
+.year__go{margin-top:14px;font-weight:600;color:var(--brand);font-size:14px}
+.year--soon{opacity:.75}
+.year svg{display:block;margin-top:12px}
+.top__right{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.yearnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.yearnav a{color:#c5d3e3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25)}
+.yearnav a:hover{border-color:#fff;color:#fff}
+.yearnav a[aria-current]{background:#fff;color:#0e2a47;border-color:#fff}
