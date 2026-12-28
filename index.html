@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Irio Solutions · 2026 Sales Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div class="lock" id="lock">
+  <form class="lock__box" id="lockform">
+    <div class="eyebrow">Irio Solutions (Pty) Ltd</div>
+    <h1>2026 Sales Report</h1>
+    <p>This report is private. Enter the password to open it.</p>
+    <label>Password<input id="pw" type="password" autocomplete="current-password" autofocus required></label>
+    <button class="btn btn--go" type="submit">Open report</button>
+    <p class="lock__err" id="lockerr" role="alert"></p>
+  </form>
+</div>
+<header class="top">
+  <div class="wrap top__in">
+    <div>
+      <div class="eyebrow">Irio Solutions (Pty) Ltd</div>
+      <h1>2026 Sales Report</h1>
+      <p class="sub" id="subline"></p>
+    </div>
+    <div class="top__meta" id="meta"></div>
+  </div>
+</header>
+
+<div class="filters" id="filters">
+  <div class="wrap filters__in">
+    <label>Location<select id="f-loc"></select></label>
+    <label>Sales person<select id="f-person"></select></label>
+    <label>Parent category<select id="f-parent"></select></label>
+    <label>Sub category<select id="f-sub"></select></label>
+    <div class="seg" role="group" aria-label="Period">
+      <span class="seg__lab">Period</span>
+      <button data-period="month" class="on">Month</button><button data-period="quarter">Quarter</button>
+    </div>
+    <div class="seg" role="group" aria-label="Measure">
+      <span class="seg__lab">Show</span>
+      <button data-measure="a" class="on">Sales value</button><button data-measure="q">Quantity</button>
+    </div>
+    <button class="link" id="reset">Reset filters</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <div class="card__head">
+      <div><h2 id="trend-title">Sales by month</h2><p class="hint" id="trend-hint"></p></div>
+    </div>
+    <div class="chart" id="trend"></div>
+  </section>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="item">By item</button>
+      <button role="tab" data-tab="parent">By parent category</button>
+      <button role="tab" data-tab="sub">By sub category</button>
+      <button role="tab" data-tab="loc">By location</button>
+      <button role="tab" data-tab="person">By sales person</button>
+    </div>
+    <div class="card__head">
+      <div><h2 id="bd-title"></h2><p class="hint" id="bd-hint"></p></div>
+      <div class="tools">
+        <label>Then break down by<select id="by2"></select></label>
+        <label>Search<input id="q" type="search" placeholder="Type a name"></label>
+        <button class="btn" id="csv">Download CSV</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chart" id="compare"></div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <div class="pager" id="pager"></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+<div class="tip" id="tip" hidden></div>
+<script src="data.enc.js"></script>
+<script src="app.js"></script>
+<script src="unlock.js"></script>
+</body>
+</html>
