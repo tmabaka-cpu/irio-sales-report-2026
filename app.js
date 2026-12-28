@@ -281,7 +281,7 @@ window.startReport = function (D) {
     $('#meta').innerHTML = `1 January to 31 December 2026<br>Figures from Zoho Books as at ${D.asAt}`;
     $('#foot').innerHTML = `Source: Zoho Books “Sales by Item” report for Irio Solutions (Pty) Ltd, taken on ${D.asAt}. ` +
       'Sales are invoiced amounts less credit notes, in Pula, excluding VAT. December is a part month. ' +
-      'Location is the branch on the invoice. Items with no category in Zoho are shown as “Uncategorised”, and invoices with no sales person as “No sales person”.';
+      'Location is the branch on the invoice. Items with no category in Zoho (P7.7M, mostly contract and service codes) are left out, so the total is lower than Zoho’s. Invoices with no sales person are shown as “No sales person”.';
 
     const on = (id, key) => $(id).addEventListener('change', (e) => {
       S[key] = +e.target.value; S.page = 0; S.expanded.clear();
